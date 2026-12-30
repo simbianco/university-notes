@@ -4053,9 +4053,7 @@
                 x \; q_3 \; 0 \; 0 \; y \; 1 \; 1 \\
                 q_3 \; x \; 0 \; 0 \; y \; 1 \; 1 \\
             \end{array}
-
             & \qquad &
-
             \begin{array}{l}
                 x \; q_1 \; x \; 0 \; y \; 1 \; 1 \\
                 x \; x \; q_2 \; 0 \; y \; 1 \; 1 \\
@@ -4065,9 +4063,7 @@
                 x \; x \; q_3 \; 0 \; y \; y \; 1 \\
                 x \; q_3 \; x \; 0 \; y \; y \; 1 \\
             \end{array}
-
             & \qquad &
-
             \begin{array}{l}
                 x \; x \; q_1 \; 0 \; y \; y \; 1 \\
                 x \; x \; x \; q_2 \; y \; y \; 1 \\
@@ -4077,9 +4073,7 @@
                 x \; x \; x \; q_3 \; y \; y \; y \\
                 x \; x \; q_3 \; x \; y \; y \; y \\
             \end{array}
-
             & \qquad &
-
             \begin{array}{l}
                 x \; x \; x \; q_3 \; y \; y \; y \\
                 x \; x \; x \; y \; q_4 \; y \; y \\
@@ -4844,7 +4838,7 @@
             dove $s_1, s_2, \ldots$ sono tutte le stringhe di $\Sigma^*$ ordinate secondo $\prec$
 
             \item Consideriamo quindi la seguente funzione:
-            \[\funcmap{g}{\mathcal{L}}{\mathcal{B}}{L}{\chi_Ldefinita}\]
+            \[\funcmap{g}{\mathcal{L}}{\mathcal{B}}{L}{\chi_L}\]
 
             Tale funzione risulta intuitivamente essere biettiva, implicando che $\abs{\mathcal{L}} = \abs{\mathcal{B}}$. Di conseguenza, poiché $\mathcal{B}$ non è numerabile, ne segue che anche $\mathcal{L}$ non sia numerabile
 
@@ -4899,24 +4893,20 @@
             \item Supponiamo per assurdo che $A_\TM \in \DEC$. Sia quindi $H$ il decisore tale che $L(H) = A_\TM$
             \item Sia $D$ la \TM definita come:
             
-            $D$ = "Data in input la codifica $\abk{M,w}$, dove $M$ è una \TM e $w$ una stringa:
+            $D$ = "Data in input la codifica $\abk{M}$, dove $M$ è una \TM:
             \begin{enumerate}[label={\arabic*. }]
-                \item Esegui il programma di $H$ con input $\abk{M,w}$
+                \item Esegui il programma di $H$ con input $\abk{M,\abk{M}}$
                 \item Se l'esecuzione accetta, $D$ \textit{rifiuta}, altrimenti \textit{accetta}"
             \end{enumerate}
 
             \item Per costruzione stessa di $D$, si ha che:
-            \[\abk{M,w} \in L(D) \iff \abk{M,w} \notin L(H) = A_\TM \iff w \notin L(M)\]
+            \[\abk{M} \in L(D) \iff \abk{M,\abk{M}} \notin L(H) = A_\TM \iff \abk{M} \notin L(M)\]
 
             Inoltre, poiché $H$ è un decisore, ne segue che anche $D$ sia un decisore, implicando che essa possa solo accettare o rifiutare, senza altre opzioni
 
-            \item Consideriamo quindi la codifica $\abk{D, \abk{D}}$. Notiamo che:
-            \[\abk{D, \abk{D}} \in L(D) \iff \abk{D, \abk{D}} \notin L(H) = A_\TM\]
-            \[\iff \abk{D} \notin L(D) \iff \abk{D, \abk{D}} \notin L(D)\]
+            \item Per la computazione auto-referenziale $D(\abk{D})$, dunque, si ha che $\abk{D} \in L(D) \iff \abk{D} \notin L(D)$, ottenendo quindi una contrazione
 
-            ottenendo quindi una contrazione in quanto $D$ possa solo accettare o rifiutare
-
-            \item Di conseguenza, ne segue necessariamente che $A_\TM \notin \DEC$
+            \item Di conseguenza, $H$ non può esistere e dunque $A_\TM \notin \DEC$
         \end{itemize}
     }
 
